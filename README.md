@@ -497,6 +497,9 @@ The same notebook processes every entity.
 
 No entity-specific notebook selection is required.
 
+## Parameterized Notebook
+
+![Parameterized Notebook](images/parameterized_notebook.png)
 ---
 
 # Dynamic Processing Logic
