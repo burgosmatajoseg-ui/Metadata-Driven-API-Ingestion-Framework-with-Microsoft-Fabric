@@ -81,6 +81,263 @@ Adding a new endpoint requires only a new configuration record.
 No pipeline modifications are required.
 
 ---
+# What is a Metadata-Driven Architecture?
+
+One of the main design goals of this project was to avoid hardcoded ingestion logic.
+
+A traditional implementation often contains explicit references to source entities directly within the pipeline:
+
+```text
+users
+posts
+comments
+```
+
+In that approach, every new entity typically requires pipeline modifications, additional activities, or new notebooks.
+
+---
+
+## Traditional Architecture
+
+```mermaid
+flowchart LR
+
+    A[Users Pipeline]
+
+    B[Posts Pipeline]
+
+    C[Comments Pipeline]
+
+    D[Users Notebook]
+
+    E[Posts Notebook]
+
+    F[Comments Notebook]
+
+    A --> D
+
+    B --> E
+
+    C --> F
+```
+
+This design works but becomes increasingly difficult to maintain as the number of entities grows.
+
+---
+
+## Metadata-Driven Architecture
+
+Instead of storing processing logic inside the pipeline, the framework stores metadata that controls pipeline behavior.
+
+Metadata can be described as:
+
+```text
+Data about data
+```
+
+In this project, the metadata is stored in a configuration table:
+
+```text
+api_config
+```
+
+| endpoint |
+|-----------|
+| users |
+| posts |
+| comments |
+
+The configuration table does not contain business data.
+
+Instead, it contains information that instructs the framework what should be processed.
+
+---
+
+## Design Principle
+
+The architecture separates two concerns:
+
+### Metadata
+
+Defines:
+
+```text
+What should be processed
+```
+
+Example:
+
+```text
+users
+
+posts
+
+comments
+```
+
+---
+
+### Framework
+
+Defines:
+
+```text
+How it should be processed
+```
+
+Example:
+
+```text
+Lookup
+
+ForEach
+
+Copy Data
+
+Notebook
+```
+
+---
+
+## Architectural Pattern
+
+```mermaid
+flowchart LR
+
+    M[Metadata]
+
+    F[Framework]
+
+    P[Processing]
+
+    M --> F
+
+    F --> P
+```
+
+The metadata controls the framework while the framework performs the processing.
+
+---
+
+## Why This Matters
+
+To onboard a new endpoint, no pipeline modifications are required.
+
+Example:
+
+### Before
+
+| endpoint |
+|-----------|
+| users |
+| posts |
+| comments |
+
+Pipeline processes:
+
+```text
+users
+
+posts
+
+comments
+```
+
+---
+
+### After Adding a New Configuration Record
+
+| endpoint |
+|-----------|
+| users |
+| posts |
+| comments |
+| albums |
+
+Without changing any pipeline logic, the framework automatically processes:
+
+```text
+users
+
+posts
+
+comments
+
+albums
+```
+
+---
+
+## Benefits
+
+### Scalability
+
+New entities can be added without modifying pipeline logic.
+
+---
+
+### Maintainability
+
+Processing rules remain centralized and reusable.
+
+---
+
+### Reusability
+
+The same notebook and pipeline can process multiple entities.
+
+---
+
+### Reduced Development Effort
+
+Instead of creating:
+
+```text
+Pipeline Users
+
+Pipeline Posts
+
+Pipeline Comments
+```
+
+a single framework processes all entities dynamically.
+
+---
+
+## Implementation in This Project
+
+This project implements the following metadata-driven pattern:
+
+```mermaid
+flowchart LR
+
+    A[api_config]
+
+    B[Lookup]
+
+    C[ForEach]
+
+    D[Copy Data]
+
+    E[Parameterized Notebook]
+
+    F[Dynamic Delta Tables]
+
+    A --> B
+
+    B --> C
+
+    C --> D
+
+    C --> E
+
+    E --> F
+```
+
+The metadata determines which entities are processed, while the framework determines how those entities are ingested, transformed and stored.
+
+This approach transforms a static pipeline into a configuration-driven ingestion framework capable of scaling without requiring code modifications.
+
 
 # End-to-End Flow
 
