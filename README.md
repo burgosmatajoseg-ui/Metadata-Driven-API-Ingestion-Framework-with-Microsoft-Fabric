@@ -41,6 +41,9 @@ flowchart LR
 
     F --> G
 ```
+## Pipeline Orchestration
+
+![Pipeline Architecture](images/pipeline-architecture.png)
 
 ---
 
@@ -388,7 +391,9 @@ Example:
   {"endpoint":"comments"}
 ]
 ```
+## Configuration Table
 
+![Configuration Table](images/api-config-table.png)
 ---
 
 ## ForEach Activity
@@ -408,6 +413,9 @@ Iteration 3 → comments
 Sequential execution is enabled to prevent Delta Lake write conflicts.
 
 ---
+## Pipeline Execution
+
+![ForEach Execution](images/foreach-execution.png)
 
 ## Dynamic Copy Activity
 
