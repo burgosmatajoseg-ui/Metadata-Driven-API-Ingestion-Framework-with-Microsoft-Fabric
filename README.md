@@ -594,6 +594,9 @@ posts_raw
 
 comments_raw
 ```
+## Delta Tables
+
+![Delta Tables](images/delta-tables_files-landing.png)
 
 All tables are created dynamically by the notebook.
 
